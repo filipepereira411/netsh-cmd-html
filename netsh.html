@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel de Comandos Netsh</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    pre { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; }
+    button { padding: 8px 14px; cursor: pointer; margin-bottom: 20px; }
+  </style>
+  <script>
+    function copiarComando(texto, botao) {
+      navigator.clipboard.writeText(texto).then(() => {
+        const textoOriginal = botao.innerText;
+        botao.innerText = "Copiado!";
+        setTimeout(() => { botao.innerText = textoOriginal; }, 2000);
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <h3>1. Mostrar Perfis Wi-Fi</h3>
+  <pre><code>netsh wlan show profiles</code></pre>
+  <button onclick="copiarComando('netsh wlan show profiles', this)">Copiar Comando</button>
+
+  <h3>2. Mostrar Configuração de IP</h3>
+  <pre><code>netsh interface ip show config</code></pre>
+  <button onclick="copiarComando('netsh interface ip show config', this)">Copiar Comando</button>
+
+</body>
+</html>
