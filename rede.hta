@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel de Comandos Netsh</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    pre { background: #f4f4f4; padding: 10px; border: 1px solid #ddd; }
+    button { padding: 8px 14px; cursor: pointer; margin-bottom: 20px; }
+  </style>
+  <script language="VBScript">
+    Sub ExecutarComando(comando)
+      Set objShell = CreateObject("WScript.Shell")
+      objShell.Run "cmd.exe /k " & comando
+    End Sub
+  </script>
+</head>
+<body>
+
+  <h3>1. Mostrar Perfis Wi-Fi</h3>
+  <pre><code>netsh wlan show profiles</code></pre>
+  <button onclick="ExecutarComando('netsh wlan show profiles')">Executar Comando</button>
+
+  <h3>2. Mostrar Configuração de IP</h3>
+  <pre><code>netsh interface ip show config</code></pre>
+  <button onclick="ExecutarComando('netsh interface ip show config')">Executar Comando</button>
+
+</body>
+</html>
